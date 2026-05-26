@@ -43,16 +43,18 @@ Algorithms are trained and evaluated under the same environment for performance 
 
 ## ⚙️ Project Structure
 
-
+```text
 TreasureHuntRL/
 │
-├── env/                                # 🌍 Environment Module
-│   ├── treasure_env.py                 # Main Pygame + Gymnasium environment
-│   ├── map_layouts/                    # Different maps or levels
+├── env/                               # Environment module
+│   ├── treasure_env.py                # Main Gymnasium + Pygame environment
+│   │
+│   ├── map_layouts/
 │   │   ├── map_easy.json
 │   │   ├── map_medium.json
 │   │   └── map_hard.json
-│   ├── assets/                         # Game icons and visuals
+│   │
+│   ├── assets/
 │   │   ├── wall.png
 │   │   ├── road.png
 │   │   ├── treasure.png
@@ -60,35 +62,144 @@ TreasureHuntRL/
 │   │   ├── trap_dynamic.png
 │   │   ├── heart.png
 │   │   └── agent.png
+│   │
 │   └── __init__.py
 │
-├── agents/                             # 🧠 RL Agents
-│   ├── dqn_agent.py                   # Only agent
-│   ├── base_agent.py                   # Common utilities (optional)
+├── agents/
+│   ├── dqn_agent.py                   # DQN implementation
+│   ├── base_agent.py                  # Shared utilities
 │   └── __init__.py
 │
-├── training/                           # ⚙️ Training Scripts
-│   ├── train_dqn.py
-│   └── hyperparams.json                # Tunable parameters (alpha, gamma, epsilon)
+├── training/
+│   ├── train_dqn.py                   # Train DQN agent
+│   └── hyperparams.json               # Training parameters
 │
-├── analysis/                           # 📊 Result Analysis
-│   ├── evaluation.py                  # Graphs and metrics comparison
-│   ├── logs/                           # Episode logs (rewards, steps, lifelines)
-│   │   ├── dqn_training_hard.csv
+├── analysis/
+│   ├── evaluation.py                  # Performance evaluation
+│   │
+│   ├── logs/
+│   │   ├── dqn_training_easy.csv
 │   │   ├── dqn_training_medium.csv
-│   │   └── dqn_training_easy.csv
-│   └── plots/                          # Generated plots
+│   │   └── dqn_training_hard.csv
+│   │
+│   └── plots/
 │       ├── rewards_vs_episodes.png
 │       ├── steps_vs_episodes.png
 │       └── traps_vs_treasures.png
 │
-├── test_env_run.py
-├── manual_run.py
-├── test_dqn.py                         # 🚀 Central launcher for the project
-├── requirements.txt                    # Dependencies (Gymnasium, Pygame, Numpy, Matplotlib)
-├── README.md                           # Project overview + usage guide
-└── .gitignore                          # To ignore unnecessary files in repo
+├── manual_run.py                      # Manual gameplay
+├── test_env_run.py                    # Environment testing
+├── test_dqn.py                        # Test trained agent
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+---
 
+## 📦 Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Ananyo-Sen-B2530066/TreasureHunt-RL.git
+cd TreasureHuntRL
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
 
 ---
 
+## ▶️ Running the Project
+
+### Run environment manually
+
+```bash
+python manual_run.py
+```
+
+### Test environment
+
+```bash
+python test_env_run.py
+```
+
+### Train DQN agent
+
+```bash
+python training/train_dqn.py
+```
+
+### Test trained DQN agent
+
+```bash
+python test_dqn.py
+```
+
+---
+
+## 📊 Evaluation and Results
+
+The project records various metrics during training:
+
+- Episode rewards
+- Number of steps taken
+- Lifeline usage
+- Treasure collection statistics
+- Trap encounters
+- Agent performance trends
+
+Generated plots include:
+
+- Reward vs Episodes
+- Steps vs Episodes
+- Trap vs Treasure analysis
+- Training performance comparison
+
+Results are saved under:
+
+```text
+analysis/
+│
+├── logs/
+└── plots/
+```
+
+---
+
+## 🔬 Future Improvements
+
+Possible future enhancements:
+
+- Add multiple RL algorithms for comparison
+- Introduce larger and procedurally generated maps
+- Add multi-agent collaboration
+- Implement advanced Deep RL approaches
+- Add richer visual effects and environment dynamics
+
+---
+
+## 👨‍💻 Author
+
+**Ananyo Sen**
+
+B.Tech CSE (AI & ML)
+
+---
+
+## ⭐ Acknowledgements
+
+Libraries and tools used:
+
+- Gymnasium
+- Pygame
+- NumPy
+- Matplotlib
+- Python Reinforcement Learning ecosystem
+
+---
+
+If you find this project useful, consider giving the repository a ⭐
