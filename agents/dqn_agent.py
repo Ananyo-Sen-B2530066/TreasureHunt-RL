@@ -1,7 +1,7 @@
 import torch
+from env.features import normalized_state
 import torch.nn as nn
 import torch.optim as optim
-import numpy as np
 import random
 import json
 import os
@@ -145,40 +145,7 @@ class DQNAgent:
     
     def get_state(self, observation):
         """Convert observation dictionary to normalized state vector."""
-        local_view = observation['local_view']
-        agent_pos = observation['agent_pos']
-        score = observation['score']
-        lives = observation['lives']
-        treasures_left = observation['treasures_left']
-        hint_direction = observation['hint_direction']
-        
-        # Convert to numpy arrays
-        local_view = np.array(local_view).flatten()
-        agent_pos = np.array(agent_pos)
-        score = np.array(score).flatten()
-        lives = np.array(lives).flatten()
-        treasures_left = np.array(treasures_left).flatten()
-        hint_direction = np.array(hint_direction).flatten()
-        
-        # CRITICAL: Normalize all features to [0, 1] range
-        local_view = local_view / 6.0  # Cell types 0-6
-        agent_pos = agent_pos / 30.0   # Max 30x30 grid
-        score = score / 1000.0         # Normalize score
-        lives = lives / 5.0            # Max ~5 lives
-        treasures_left = treasures_left / 20.0  # Max ~20 treasures
-        # hint_direction already in [0, 1]
-        
-        # Concatenate all components
-        state = np.concatenate([
-            local_view,
-            agent_pos,
-            score,
-            lives,
-            treasures_left,
-            hint_direction
-        ])
-        
-        return torch.FloatTensor(state).to(self.device)
+        return torch.from_numpy(normalized_state(observation)).to(self.device)
     
     def get_action(self, state):
         """Epsilon-greedy action selection."""

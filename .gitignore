@@ -16,9 +16,11 @@ __pycache__/
 
 # Virtual environments
 venv/
-env/
 .venv/
-ENV/
+.vercel/
+.env
+treasure-rounds.sqlite3
+*.egg-info/
 
 # IDE files
 .vscode/

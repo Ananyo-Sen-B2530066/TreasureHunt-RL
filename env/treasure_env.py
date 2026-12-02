@@ -20,7 +20,6 @@
 import os
 import json
 import random
-import pygame
 import gymnasium as gym
 import numpy as np
 
@@ -46,7 +45,7 @@ class TreasureHuntEnv(gym.Env):
 
     metadata = {"render_modes": ["human"], "render_fps": 5}
 
-    def __init__(self, level="easy", spawn_corner="bottom-left"):
+    def __init__(self, level="easy", spawn_corner="bottom-left", *, headless=False):
         super().__init__()
         self.level = level.lower()
 
@@ -156,6 +155,10 @@ class TreasureHuntEnv(gym.Env):
         # ==========================
         # PYGAME INITIALIZATION
         # ==========================
+        self.screen = None
+        if headless:
+            return
+        import pygame
         pygame.init()
         self.screen = pygame.display.set_mode((window_width, window_height))
         pygame.display.set_caption(f"Treasure Hunt RL — {level.title()} Level")
@@ -173,7 +176,6 @@ class TreasureHuntEnv(gym.Env):
     def load_map(self, level):
         """Load the JSON map layout for the chosen difficulty."""
         map_path = os.path.join(os.path.dirname(__file__), "map_layouts", f"map_{level}.json")
-        print("Looking for map at:", map_path)
         if not os.path.exists(map_path):
             raise FileNotFoundError(f"Map file not found for level '{level}'")
         with open(map_path, "r") as f:
@@ -185,6 +187,7 @@ class TreasureHuntEnv(gym.Env):
     # ============================================================
     def load_assets(self, tile_size):
         """Load all game assets or create fallback colors if missing."""
+        import pygame
         asset_dir = os.path.join(os.path.dirname(__file__), "assets")
         assets = {}
     
@@ -807,6 +810,7 @@ class TreasureHuntEnv(gym.Env):
         """Render Treasure Hunt environment with fog and line-of-sight treasure visibility."""
         if self.screen is None:
             return
+        import pygame
     
         self.screen.fill((0, 0, 0))
         VISION_RADIUS = 4
@@ -955,4 +959,6 @@ class TreasureHuntEnv(gym.Env):
     # CLOSE FUNCTION
     # ============================================================
     def close(self):
-        pygame.quit()
+        if self.screen is not None:
+            import pygame
+            pygame.quit()

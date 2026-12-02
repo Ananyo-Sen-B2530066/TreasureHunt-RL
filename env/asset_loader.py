@@ -4,13 +4,13 @@
 # ============================================================
 
 import os
-import pygame
 
 def load_assets(tile_size=48):
     """
     Loads and scales all game assets (images). 
     Falls back to colored surfaces if files are missing.
     """
+    import pygame
     asset_dir = os.path.join(os.path.dirname(__file__), "assets")
     assets = {}
 

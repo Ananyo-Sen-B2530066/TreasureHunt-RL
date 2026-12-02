@@ -1,0 +1,9 @@
+requirements.txt
+.venv/
+.env
+.env.*
+**/__pycache__/
+*.sqlite3
+Reports/
+analysis/plots/
+training/

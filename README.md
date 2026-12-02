@@ -12,6 +12,45 @@ Built using **Gymnasium** and **Pygame**, this simulation bridges **game design*
 
 ## 🎮 Environment Description
 
+### Browser dashboard
+
+From the repository root, run:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+uvicorn index:app --port 8127
+```
+
+Open <http://127.0.0.1:8127>. Choose a difficulty and controller, then **Start new round**.
+Use WASD, arrows or touch controls for manual play. For a demo, choose **Pathfinding guide**,
+then **Play** or **Single step**. Saved rounds support resume, slow-motion replay, seeking,
+and per-step CSV export (actions 0/1/2/3 mean up/down/left/right). A private key in browser
+storage gives that browser access to its rounds; clearing site data loses that access.
+Training history reads the episode summaries in `analysis/logs/`.
+
+**Vercel:** Import this repository with its root as the project directory. Connect a hosted
+Postgres database and set `DATABASE_URL` to its pooled connection string in the deployment's
+environment. Deploy using the FastAPI preset. `pyproject.toml` defines Python 3.12, the web
+dependencies, and `index:app`; `.vercelignore` excludes the desktop-only requirements.
+The database user needs permission to create the round and frame tables on first use.
+Open the deployment URL to play. Local development defaults to `treasure-rounds.sqlite3`.
+
+**Trained agent:** The pathfinding guide works without model weights. To enable DQN for a
+level, export a project checkpoint in your local PyTorch training environment, for example:
+
+```bash
+python -m dashboard.export_model easy analysis/models/dqn_model_easy_best.pth
+```
+
+Include the resulting `analysis/models/dqn_easy.npz` in the deployment. The dashboard uses
+the same normalized inputs as training and runs inference with NumPy, without shipping PyTorch.
+Historical training CSVs contain episode totals; move-by-move replays are available for
+rounds captured by the dashboard.
+
+### Game rules
+
 The environment is a **2D grid world** where the agent explores to collect treasures while avoiding traps and managing lifelines.
 
 | Element | Description | Reward / Penalty |

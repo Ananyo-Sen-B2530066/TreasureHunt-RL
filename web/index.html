@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treasure Hunt · Expedition console</title>
+<link rel="stylesheet" href="/ui/style.css">
+<header><div class="eyebrow">Gamma Force / Reinforcement learning lab</div>
+<h1>Treasure Hunt</h1><p>Take the controls, watch a policy explore, or study a recorded expedition.</p></header>
+<main>
+<section><h2>Expedition console</h2>
+<div class="toolbar"><label>Difficulty <select id="level"><option>easy</option><option>medium</option><option>hard</option></select></label>
+<label>Controller <select id="mode"><option value="manual">Manual player</option><option value="guide">Pathfinding guide</option><option id="trained" value="dqn" disabled>Trained DQN (unavailable)</option></select></label>
+<button class="primary" id="start">Start new round</button></div>
+<p id="status" role="status">Choose a controller and start a round. Your moves are recorded automatically.</p>
+<div class="arena"><div><div class="map"><canvas id="board" width="600" height="600" aria-label="Treasure hunt map"></canvas>
+<p id="emptyMap">Expedition map<br><small>Start or resume a round to explore.</small></p></div>
+<div id="legend" aria-label="Map legend"></div></div>
+<aside><h3 id="roundTitle">Round information</h3><dl id="stats"></dl>
+<div id="pad" hidden><p>Move with arrow keys, WASD, or the buttons.</p>
+<div class="pad"><button data-action="0" aria-label="Move up">↑</button><button data-action="2" aria-label="Move left">←</button><button data-action="1" aria-label="Move down">↓</button><button data-action="3" aria-label="Move right">→</button></div></div>
+<div id="playback" hidden><label>Time per move <select id="delay"><option value="250">0.25 seconds</option><option value="1000" selected>1 second</option><option value="2000">2 seconds</option></select></label>
+<div class="toolbar"><button id="play">Play</button><button id="next">Single step</button></div>
+<label id="seekLabel" hidden>Recorded step <input type="range" id="seek" min="0" value="0"></label></div>
+<button id="download" hidden>Export round CSV</button></aside></div></section>
+<section><div class="toolbar"><h2>Your recorded rounds</h2><button id="refresh">Refresh</button></div>
+<p>Saved for this browser. Replay a recording or resume an unfinished round.</p>
+<div id="records"></div><div class="toolbar"><button id="older">Older rounds</button><button id="newer">Newer rounds</button></div></section>
+<section><h2>DQN training history</h2><p>Episode summaries from training. The chart shows the rolling average reward over 100 episodes.</p>
+<div class="toolbar"><label>Training level <select id="historyLevel"><option>easy</option><option>medium</option><option>hard</option></select></label>
+<label>Episode <input id="episode" type="number" value="1" min="1"></label><a id="trainingCsv">Download training CSV</a></div>
+<canvas id="chart" width="960" height="150" aria-label="Average training reward by episode"></canvas><p id="trainingStats"></p></section>
+</main><script type="module" src="/ui/app.js"></script></html>
