@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Treasure Hunt · Expedition console</title>
+<link rel="icon" href="/sprites/agent.png" type="image/png">
 <link rel="stylesheet" href="/ui/style.css">
 <header><div class="eyebrow">Gamma Force / Reinforcement learning lab</div>
 <h1>Treasure Hunt</h1><p>Take the controls, watch a policy explore, or study a recorded expedition.</p></header>
@@ -11,7 +12,7 @@
 <div class="toolbar"><label>Difficulty <select id="level"><option>easy</option><option>medium</option><option>hard</option></select></label>
 <label>Controller <select id="mode"><option value="manual">Manual player</option><option value="guide">Pathfinding guide</option><option id="trained" value="dqn" disabled>Trained DQN (unavailable)</option></select></label>
 <button class="primary" id="start">Start new round</button></div>
-<p id="status" role="status">Choose a controller and start a round. Your moves are recorded automatically.</p>
+<p id="status" role="status">Choose a controller and start a round. Your moves are saved in this browser.</p>
 <div class="arena"><div><div class="map"><canvas id="board" width="600" height="600" aria-label="Treasure hunt map"></canvas>
 <p id="emptyMap">Expedition map<br><small>Start or resume a round to explore.</small></p></div>
 <div id="legend" aria-label="Map legend"></div></div>
@@ -23,7 +24,9 @@
 <label id="seekLabel" hidden>Recorded step <input type="range" id="seek" min="0" value="0"></label></div>
 <button id="download" hidden>Export round CSV</button></aside></div></section>
 <section><div class="toolbar"><h2>Your recorded rounds</h2><button id="refresh">Refresh</button></div>
-<p>Saved for this browser. Replay a recording or resume an unfinished round.</p>
+<p>Saved in this browser. Replay a recording or resume an unfinished round. Clearing site data removes them, so keep a backup.</p>
+<div class="toolbar"><button id="backup">Back up all rounds</button><button id="restore">Restore backup</button><input id="restoreFile" type="file" accept=".json,application/json" hidden></div>
+<p id="storageNotice" class="notice" role="status"></p>
 <div id="records"></div><div class="toolbar"><button id="older">Older rounds</button><button id="newer">Newer rounds</button></div></section>
 <section><h2>DQN training history</h2><p>Episode summaries from training. The chart shows the rolling average reward over 100 episodes.</p>
 <div class="toolbar"><label>Training level <select id="historyLevel"><option>easy</option><option>medium</option><option>hard</option></select></label>

@@ -26,16 +26,17 @@ uvicorn index:app --port 8127
 Open <http://127.0.0.1:8127>. Choose a difficulty and controller, then **Start new round**.
 Use WASD, arrows or touch controls for manual play. For a demo, choose **Pathfinding guide**,
 then **Play** or **Single step**. Saved rounds support resume, slow-motion replay, seeking,
-and per-step CSV export (actions 0/1/2/3 mean up/down/left/right). A private key in browser
-storage gives that browser access to its rounds; clearing site data loses that access.
-Training history reads the episode summaries in `analysis/logs/`.
+and per-step CSV export (actions 0/1/2/3 mean up/down/left/right).
+Rounds are saved in this browser (IndexedDB); the server keeps no round state or database.
+Use **Back up all rounds** / **Restore backup** to keep or move them, or **Delete** rounds you
+no longer need. Clearing site data removes local rounds, and records are not shared between
+devices. Training history reads the episode summaries in `analysis/logs/`.
 
-**Vercel:** Import this repository with its root as the project directory. Connect a hosted
-Postgres database and set `DATABASE_URL` to its pooled connection string in the deployment's
-environment. Deploy using the FastAPI preset. `pyproject.toml` defines Python 3.12, the web
-dependencies, and `index:app`; `.vercelignore` excludes the desktop-only requirements.
-The database user needs permission to create the round and frame tables on first use.
-Open the deployment URL to play. Local development defaults to `treasure-rounds.sqlite3`.
+**Vercel:** Import this repository with its root as the project directory and deploy using
+the FastAPI preset. No database or environment variables are required. `pyproject.toml`
+defines Python 3.12, the web dependencies, and `index:app`; `.vercelignore` excludes the
+desktop-only requirements. A newly started round is sent to `/api/rounds/step` only when a
+move is made, and the resulting state is returned to the browser for local storage.
 
 **Trained agent:** The pathfinding guide works without model weights. To enable DQN for a
 level, export a project checkpoint in your local PyTorch training environment, for example:

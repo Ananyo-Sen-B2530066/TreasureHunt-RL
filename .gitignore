@@ -19,7 +19,6 @@ venv/
 .venv/
 .vercel/
 .env
-treasure-rounds.sqlite3
 *.egg-info/
 
 # IDE files
